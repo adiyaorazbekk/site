@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adiya Orazbek — Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0b0f17;
+            --surface-color: #121824;
+            --accent-color: #4f46e5;
+            --accent-teal: #0ea5e9;
+            --text-main: #94a3b8;
+            --text-bright: #f8fafc;
+            --text-muted: #64748b;
+            --border-color: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0;
+            letter-spacing: -0.1px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        header {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 50px;
+        }
+
+        .profile-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--text-bright);
+            line-height: 1.1;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .profile-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-bright);
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+        .meta-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .meta-tag {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-bright);
+            border: 1px solid var(--border-color);
+        }
+
+        .meta-tag span {
+            color: var(--text-muted);
+            margin-right: 4px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-bright);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border-color);
+            margin-left: 20px;
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 24px;
+        }
+
+        .card-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--text-bright);
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .badge {
+            background-color: rgba(79, 70, 229, 0.1);
+            color: var(--accent-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+        }
+
+        .badge-teal {
+            background-color: rgba(14, 165, 233, 0.1);
+            color: var(--accent-teal);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+        }
+
+        .card-subtitle {
+            font-size: 0.95rem;
+            color: var(--accent-teal);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        li::before {
+            content: "—";
+            color: var(--text-muted);
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight {
+            color: var(--text-bright);
+            font-weight: 500;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .metric-box {
+            background: rgba(30, 41, 59, 0.3);
+            border-left: 3px solid var(--accent-color);
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .metric-val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-bright);
+            margin-bottom: 2px;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .card-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .profile-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 0 20px 0;
+            margin-top: 50px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <div class="profile-title">Adiya Orazbek</div>
+            <div class="profile-subtitle">Bioinformatics & Robotics Innovator | EdTech Founder</div>
+            
+            <div class="meta-flex">
+                <div class="meta-tag"><span>Age:</span> 16</div>
+                <div class="meta-tag"><span>Education:</span> NIS PhM Almaty (Medeo), 10th Grade</div>
+                <div class="meta-tag"><span>Academic Standing:</span> GPA 3.8 / 4.0</div>
+                <div class="meta-tag"><span>English Proficiency:</span> B2–C1</div>
+                <div class="meta-tag"><span>D.O.B:</span> May 12, 2010</div>
+            </div>
+        </header>
+
+        <div class="section-title">Robotics & Global Leadership</div>
+        
+        <div class="card">
+            <div class="card-row">
+                <div class="card-title">FTC Team: MLP #19163</div>
+                <span class="badge">Inspire & Builder</span>
+            </div>
+            <div class="card-subtitle">Systems Engineering, Prototyping & Strategic Communications</div>
+            <p>Directly contributed to engineering robust FTC robot mechanisms and scaling the team's international presence, leading to top-tier global and national achievements:</p>
+            
+            <div class="metric-box">
+                <div class="metric-val">FIRST Tech Challenge Houston Finalist</div>
+                <div class="metric-label">World Championship Track (Houston, USA)</div>
+                <div style="margin-top: 6px;" class="metric-val">Nationals Finalist Alliance Captain</div>
+                <div class="metric-label">National Championship Level</div>
+            </div>
+
+            <h4 style="color: var(--text-bright); margin-bottom: 12px; font-size: 1rem;">Key International Operations:</h4>
+            <ul>
+                <li><span class="highlight">World Projects Competition (WPC):</span> Co-organized a massive international innovation and research symposium uniting over <span class="highlight">200 participants from 6 countries</span> to provide young changemakers with a platform for scalable impact.</li>
+                <li><span class="highlight">Global Networking Architecture:</span> Developed and deployed a scalable Telegram database architecture tracking and connecting <span class="highlight">40+ FTC teams across 7 countries</span>, accelerating international resource sharing and collaborative project matchmaking.</li>
+            </ul>
+        </div>
+
+        <div class="section-title">Educational Entrepreneurship & EdTech</div>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">@genomind.lab</div>
+                <div class="card-subtitle">Digital Science Media (10+ Months)</div>
+                <p>Founded and engineered an online educational ecosystem focused on human biology and high-stakes exam preparation. Developed optimization frameworks for fast-learning and biological high-yield concept breakdowns.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">Proprietary Biology Curriculum</div>
+                <div class="card-subtitle">Unified National Testing Prep</div>
+                <div class="metric-val" style="color: var(--accent-teal);">100+ Enrolled Students</div>
+                <p style="margin-top: 8px;">Designed an end-to-end learning module covering advanced academic biology syllabi from grades 7 to 11, successfully bootstrapping the project to a three-figure active student base.</p>
+            </div>
+        </div>
+
+        <div class="section-title">Selective Tracks & Research</div>
+        
+        <div class="card">
+            <div class="card-row">
+                <div class="card-title">International Tech Cohorts</div>
+                <span class="badge badge-teal">Admitted 2026</span>
+            </div>
+            <p>Secured highly competitive admissions into elite Western computer science initiatives for emerging female leaders:</p>
+            <ul>
+                <li><span class="highlight">Kode With Klossy (USA):</span> Selected for intensive software engineering and web application architecture track.</li>
+                <li><span class="highlight">Girls Who Code (USA):</span> Admitted into global computational systems and industrial software development pipeline.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-row">
+                <div class="card-title">Combustion Problems Laboratory</div>
+                <span class="badge">Research Assistant</span>
+            </div>
+            <div class="card-subtitle">8-Month Academic Appointment (Almaty)</div>
+            <p>Assisting senior research scientists in empirical chemical analysis and physical testing. Gained deep operational exposure to experimental methodology, academic data logging, and laboratory safety control loops.</p>
+        </div>
+
+        <div class="section-title">Core Competencies & Civic Action</div>
+        
+        <div class="card">
+            <div class="grid-2">
+                <div>
+                    <h4 style="color: var(--text-bright); margin-bottom: 12px; font-size: 1rem;">Technical Stack</h4>
+                    <ul>
+                        <li><span class="highlight">Languages:</span> Python (Basic-Intermediate), C++ (Basic), HTML/CSS</li>
+                        <li><span class="highlight">Hardware:</span> FTC Robotics design, rapid prototyping, build execution</li>
+                        <li><span class="highlight">Core:</span> Systems thinking, data processing foundations</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-bright); margin-bottom: 12px; font-size: 1rem;">Civic & Community Operations</h4>
+                    <ul>
+                        <li>Organized large-scale regional and school community events.</li>
+                        <li>Managed on-the-ground volunteer operations supporting retirement homes.</li>
+                        <li>Led regional eco-cleanup and sustainability field campaigns outside the city.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Adiya Orazbek. Formatted autonomously for selective entrepreneurship program reviews.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
